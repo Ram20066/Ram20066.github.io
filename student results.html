@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Results Application</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .page-container {
+            display: none;
+        }
+        .page-container.active {
+            display: block;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 4px;
+            font-weight: 500;
+            color: #4b5563;
+        }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+        .table-container {
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        td, th {
+            padding: 1rem;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8 flex items-center justify-center min-h-screen">
+
+    <div class="max-w-xl w-full mx-auto bg-white rounded-xl shadow-lg p-6 sm:p-10">
+
+        <!-- Initial Welcome Page -->
+        <div id="page-0" class="page-container active">
+            <hr class="my-6 border-gray-300">
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-center mb-4 text-gray-800">
+                Student Results Portal
+            </h1>
+            <p class="text-lg text-center text-gray-600 mb-8">
+                Your path to academic insights starts here.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4 mt-6">
+                <button id="create-account-btn" class="bg-blue-600 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-blue-700 transition-transform transform hover:scale-105">
+                    Create Account
+                </button>
+                <button id="sign-in-btn" class="bg-gray-200 text-gray-700 font-bold py-3 px-8 rounded-full shadow-lg hover:bg-gray-300 transition-transform transform hover:scale-105">
+                    Sign In
+                </button>
+            </div>
+        </div>
+
+        <!-- Page 1: Create Account Form -->
+        <div id="page-1" class="page-container">
+            <h2 class="text-3xl font-bold text-center mb-6 text-gray-800">Create Account</h2>
+            <form id="create-account-form">
+                <div class="space-y-4">
+                    <div class="input-group">
+                        <label for="new-username">Username:</label>
+                        <input type="text" id="new-username" name="new-username" class="w-full rounded-lg border-gray-300" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="new-password">Password:</label>
+                        <input type="password" id="new-password" name="new-password" class="w-full rounded-lg border-gray-300" required>
+                    </div>
+                </div>
+                <div class="flex justify-between mt-6">
+                    <button type="button" class="back-btn bg-gray-200 text-gray-700 font-semibold py-2 px-6 rounded-lg hover:bg-gray-300 transition-colors">Back</button>
+                    <button type="submit" class="bg-blue-600 text-white font-semibold py-2 px-6 rounded-lg hover:bg-blue-700 transition-colors">Create</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Page 2: Sign In Form -->
+        <div id="page-2" class="page-container">
+            <h2 class="text-3xl font-bold text-center mb-6 text-gray-800">Sign In</h2>
+            <form id="sign-in-form">
+                <div class="space-y-4">
+                    <div class="input-group">
+                        <label for="username">Username:</label>
+                        <input type="text" id="username" name="username" class="w-full rounded-lg border-gray-300" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" name="password" class="w-full rounded-lg border-gray-300" required>
+                    </div>
+                </div>
+                <div class="flex justify-between mt-6">
+                    <button type="button" class="back-btn bg-gray-200 text-gray-700 font-semibold py-2 px-6 rounded-lg hover:bg-gray-300 transition-colors">Back</button>
+                    <button type="submit" class="bg-blue-600 text-white font-semibold py-2 px-6 rounded-lg hover:bg-blue-700 transition-colors">Sign In</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Page 3: School and Personal Info -->
+        <div id="page-3" class="page-container">
+            <h2 class="text-3xl font-bold text-center mb-6 text-gray-800">Enter School and Personal Info</h2>
+            <form id="page-3-form">
+                <div class="space-y-4">
+                    <div class="input-group">
+                        <label for="school">School:</label>
+                        <input type="text" id="school" name="school" class="w-full rounded-lg border-gray-300">
+                    </div>
+                    <div class="input-group">
+                        <label for="fullName">Full Name:</label>
+                        <input type="text" id="fullName" name="fullName" class="w-full rounded-lg border-gray-300">
+                    </div>
+                    <div class="input-group">
+                        <label for="gender">Gender:</label>
+                        <select id="gender" name="gender" class="w-full rounded-lg border-gray-300">
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="location">Location:</label>
+                        <input type="text" id="location" name="location" class="w-full rounded-lg border-gray-300">
+                    </div>
+                </div>
+                <div class="flex justify-between mt-6">
+                    <button type="button" class="back-btn bg-gray-200 text-gray-700 font-semibold py-2 px-6 rounded-lg hover:bg-gray-300 transition-colors">Back</button>
+                    <button type="submit" class="bg-blue-600 text-white font-semibold py-2 px-6 rounded-lg hover:bg-blue-700 transition-colors">Next</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Page 4: Academic Info -->
+        <div id="page-4" class="page-container">
+            <h2 class="text-3xl font-bold text-center mb-6 text-gray-800">Enter Academic Info</h2>
+            <form id="page-4-form">
+                <div class="space-y-4">
+                    <div class="input-group">
+                        <label for="grade">Grade:</label>
+                        <input type="text" id="grade" name="grade" class="w-full rounded-lg border-gray-300">
+                    </div>
+                    <div class="input-group">
+                        <label for="classroom">Classroom:</label>
+                        <input type="text" id="classroom" name="classroom" class="w-full rounded-lg border-gray-300">
+                    </div>
+                    <div class="input-group">
+                        <label for="numSubjects">Number of Subjects:</label>
+                        <input type="number" id="numSubjects" name="numSubjects" class="w-full rounded-lg border-gray-300">
+                    </div>
+                    <div class="input-group">
+                        <label for="id">ID:</label>
+                        <input type="text" id="id" name="id" class="w-full rounded-lg border-gray-300">
+                    </div>
+                </div>
+                <div class="flex justify-between mt-6">
+                    <button type="button" class="back-btn bg-gray-200 text-gray-700 font-semibold py-2 px-6 rounded-lg hover:bg-gray-300 transition-colors">Back</button>
+                    <button type="submit" class="bg-blue-600 text-white font-semibold py-2 px-6 rounded-lg hover:bg-blue-700 transition-colors">Next</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Page 5: Subjects and Grades Input -->
+        <div id="page-5" class="page-container">
+            <h2 class="text-3xl font-bold text-center mb-6 text-gray-800">Enter Your Subjects and Grades</h2>
+            <form id="page-5-form">
+                <div id="subjects-container" class="space-y-4">
+                    <!-- Subject fields will be dynamically added here -->
+                </div>
+                <div class="flex justify-between mt-6">
+                    <button type="button" class="back-btn bg-gray-200 text-gray-700 font-semibold py-2 px-6 rounded-lg hover:bg-gray-300 transition-colors">Back</button>
+                    <button type="submit" class="bg-blue-600 text-white font-semibold py-2 px-6 rounded-lg hover:bg-blue-700 transition-colors">View Results</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Page 6: Results Display -->
+        <div id="page-6" class="page-container">
+            <h2 class="text-3xl font-bold text-center mb-6 text-gray-800">Student Results</h2>
+
+            <!-- Student Info Display -->
+            <div class="mb-8 p-6 bg-gray-50 rounded-lg shadow-inner">
+                <p class="text-lg text-gray-700"><strong>Full Name:</strong> <span id="display-fullName" class="font-semibold text-gray-900"></span></p>
+                <p class="text-lg text-gray-700"><strong>School:</strong> <span id="display-school" class="font-semibold text-gray-900"></span></p>
+                <p class="text-lg text-gray-700"><strong>Grade:</strong> <span id="display-grade" class="font-semibold text-gray-900"></span></p>
+            </div>
+            
+            <!-- Overall Score Display -->
+            <div class="mb-8 p-6 bg-blue-100 rounded-lg text-center">
+                <h3 class="text-xl font-bold text-blue-800 mb-2">Overall Points (Best 6 Subjects)</h3>
+                <p id="overall-points" class="text-4xl font-extrabold text-blue-700"></p>
+            </div>
+
+            <!-- Results Table -->
+            <div class="table-container">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-gray-100 border-b border-gray-200">
+                            <th class="py-4 px-6 text-sm font-medium text-gray-600 rounded-tl-lg">Subject</th>
+                            <th class="py-4 px-6 text-sm font-medium text-gray-600">Score (%)</th>
+                            <th class="py-4 px-6 text-sm font-medium text-gray-600 rounded-tr-lg">Points</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-table-body">
+                        <!-- Table rows will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="flex justify-center mt-6">
+                <button id="go-back-to-form" type="button" class="bg-gray-200 text-gray-700 font-semibold py-2 px-6 rounded-lg hover:bg-gray-300 transition-colors">Start Over</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const pages = document.querySelectorAll('.page-container');
+            let currentPage = 0;
+            let studentData = {};
+            const pageHistory = [0];
+
+            const subjectList = ["Mathematics", "English", "Science", "Biology", "Physics", "Chemistry", "Additional Mathematics"];
+
+            const showPage = (pageNumber) => {
+                pages.forEach((page, index) => {
+                    page.classList.toggle('active', index === pageNumber);
+                });
+                if (currentPage !== pageNumber) {
+                    pageHistory.push(pageNumber);
+                    currentPage = pageNumber;
+                }
+            };
+            
+            const goBack = () => {
+                if (pageHistory.length > 1) {
+                    pageHistory.pop();
+                    const prevPage = pageHistory[pageHistory.length - 1];
+                    showPage(prevPage);
+                }
+            };
+
+            const getPointsFromScore = (score) => {
+                if (score >= 75) return 1;
+                if (score >= 70) return 2;
+                if (score >= 65) return 3;
+                if (score >= 60) return 4;
+                if (score >= 55) return 5;
+                if (score >= 50) return 6;
+                if (score >= 45) return 7;
+                if (score >= 40) return 8;
+                return "Failed";
+            };
+
+            const calculateOverallPoints = (results) => {
+                const passingSubjects = results.filter(sub => sub.points !== "Failed");
+                if (passingSubjects.length === 0) return "N/A";
+
+                const sortedSubjects = passingSubjects.sort((a, b) => a.points - b.points);
+                const bestSix = sortedSubjects.slice(0, 6);
+                
+                let totalPoints = 0;
+                bestSix.forEach(sub => {
+                    totalPoints += sub.points;
+                });
+                return totalPoints;
+            };
+
+            // Event Listeners for buttons
+            document.getElementById('create-account-btn').addEventListener('click', () => showPage(1));
+            document.getElementById('sign-in-btn').addEventListener('click', () => showPage(2));
+
+            document.querySelectorAll('.back-btn').forEach(button => {
+                button.addEventListener('click', goBack);
+            });
+
+            document.getElementById('create-account-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                // In a real app, you would handle account creation here
+                showPage(3);
+            });
+
+            document.getElementById('sign-in-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                // In a real app, you would handle sign-in here
+                showPage(3);
+            });
+            
+            document.getElementById('page-3-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const formData = new FormData(e.target);
+                studentData.personal = Object.fromEntries(formData.entries());
+                showPage(4);
+            });
+
+            document.getElementById('page-4-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const formData = new FormData(e.target);
+                studentData.academic = Object.fromEntries(formData.entries());
+                setupSubjectsPage();
+                showPage(5);
+            });
+
+            const setupSubjectsPage = () => {
+                const subjectsContainer = document.getElementById('subjects-container');
+                subjectsContainer.innerHTML = '';
+                
+                subjectList.forEach(subject => {
+                    const div = document.createElement('div');
+                    div.className = 'input-group';
+                    div.innerHTML = `
+                        <label for="${subject.replace(/\s/g, '')}">${subject}</label>
+                        <input type="number" id="${subject.replace(/\s/g, '')}" name="${subject}" min="0" max="100" class="w-full rounded-lg border-gray-300" required>
+                    `;
+                    subjectsContainer.appendChild(div);
+                });
+            };
+
+            document.getElementById('page-5-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const formData = new FormData(e.target);
+                studentData.results = [];
+                for (const [subject, score] of formData.entries()) {
+                    const scoreNum = parseInt(score, 10);
+                    const points = getPointsFromScore(scoreNum);
+                    studentData.results.push({ subject, score: scoreNum, points });
+                }
+                displayResults();
+                showPage(6);
+            });
+
+            const displayResults = () => {
+                document.getElementById('display-fullName').textContent = studentData.personal.fullName;
+                document.getElementById('display-school').textContent = studentData.personal.school;
+                document.getElementById('display-grade').textContent = studentData.academic.grade;
+
+                const tableBody = document.getElementById('results-table-body');
+                tableBody.innerHTML = '';
+
+                studentData.results.forEach(result => {
+                    const row = document.createElement('tr');
+                    const pointsClass = result.points === "Failed" ? 'text-red-500' : 'text-gray-800';
+                    row.className = 'border-b last:border-b-0 border-gray-200';
+                    row.innerHTML = `
+                        <td class="py-4 px-6 text-gray-700">${result.subject}</td>
+                        <td class="py-4 px-6 text-gray-700">${result.score}</td>
+                        <td class="py-4 px-6 font-semibold ${pointsClass}">${result.points}</td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+
+                const overallPoints = calculateOverallPoints(studentData.results);
+                document.getElementById('overall-points').textContent = overallPoints;
+            };
+
+            document.getElementById('go-back-to-form').addEventListener('click', () => {
+                location.reload();
+            });
+        });
+    </script>
+</body>
+</html>
